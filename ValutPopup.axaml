@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VirusTrackerUI.ValutPopup"
+        Width="1200" Height="800"
+        Title="Valut Viewer"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#1E1E2F">
+
+    <Grid>
+        <!-- Light Background Image -->
+        <Image Source="avares://VirusTrackerUI/Assets/alien.png"
+               Stretch="UniformToFill"
+               IsHitTestVisible="False"
+               ZIndex="0"
+               Opacity="0.2"/>
+
+        <Grid RowDefinitions="Auto,*" Margin="20">
+            <!-- Buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 10 0 10">
+                <Button Content="Refresh" 
+                        Click="OnRefreshClicked" 
+                        Margin="5" 
+                        Background="Blue" 
+                        Foreground="White" 
+                        BorderBrush="White" 
+                        BorderThickness="1"
+                        Padding="10"/>
+                        
+                <Button Content="Delete All" 
+                        Click="OnClearClicked" 
+                        Margin="5" 
+                        Background="Blue"
+                        Foreground="White"
+                        BorderBrush="White"
+                        BorderThickness="1"
+                        Padding="10"/>
+
+            </StackPanel>
+
+            <!-- Data Sections -->
+            <StackPanel Grid.Row="1" Margin="0 10 0 0">
+                <!-- Safe Section -->
+                <StackPanel>
+                    <TextBlock Text="Safe" FontSize="18" FontWeight="Bold" Foreground="LightGreen" Margin="5"/>
+                    <ScrollViewer Height="300">
+                        <ItemsControl x:Name="SafeItemsPanel">
+                            <!-- Populated from code -->
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+
+                <!-- Malformed Section -->
+                <StackPanel Margin="10 0 0 0">
+                    <TextBlock Text="Malformed" FontSize="18" FontWeight="Bold" Foreground="LightCoral" Margin="5"/>
+                    <ScrollViewer Height="300">
+                        <ItemsControl x:Name="MalformedItemsPanel">
+                            <!-- Populated from code -->
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

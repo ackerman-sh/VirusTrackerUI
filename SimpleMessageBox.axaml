@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="500" Height="100" 
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="Message"
+        x:Class="VirusTrackerUI.SimpleMessageBox"
+        Background="#302f2f">
+
+    
+
+    <Grid>
+        <Image Source="avares://VirusTrackerUI/Assets/alien.png"
+               Stretch="UniformToFill"
+               IsHitTestVisible="False"
+               ZIndex="0"
+               Opacity="1"/>
+
+        <StackPanel Margin="10">
+            <TextBlock x:Name="MessageText" 
+                       TextWrapping="Wrap" 
+                       Margin="0,0,0,10"
+                       Foreground="White" />
+            <Button Content="OK" 
+                    Foreground="White"
+                    Background="Black"
+                    BorderBrush="White"
+                    BorderThickness="1"
+                    HorizontalAlignment="Center" 
+                    Width="80" 
+                    Click="Ok_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

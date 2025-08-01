@@ -1,0 +1,60 @@
+<!-- File: MainWindow.axaml -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        xmlns:local="clr-namespace:VirusScanner"
+        x:Class="VirusTrackerUI.MainWindow"
+        Title="Virus Scanner Using Assembly Code"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Width="800" Height="500">
+        
+
+  <Grid>
+    <!-- Background image -->
+    <Image Source="avares://VirusTrackerUI/Assets/alien.png"
+       Stretch="UniformToFill"
+       IsHitTestVisible="False"
+       ZIndex="0"/>
+
+
+    <!-- Overlay layout for menu and dynamic content -->
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <!-- Transparent Menu Bar -->
+      <Menu Grid.Row="0"
+            Background="#FFFF"
+            Foreground="Black">
+        <MenuItem Header="Scanner">
+          <MenuItem x:Name="ScanSingleFileMenu" Header="Scan Single File"/>
+          <MenuItem x:Name="ScanSingleFolderMenu" Header="Scan Single Folder"/>
+          <MenuItem x:Name="ExitMenu" Header="Exit"/>
+        </MenuItem>
+        <MenuItem Header="Update">
+          <MenuItem x:Name="AddCodeMenu" Header="Add Code"/>
+          <MenuItem x:Name="DeleteCodeMenu" Header="Delete Code"/>
+        </MenuItem>
+
+        <MenuItem Header="Vault">
+          <MenuItem x:Name="VaultMenu" Header="View Valut"/>
+        </MenuItem>
+
+        <MenuItem Header="Help">
+          <MenuItem x:Name="AboutMenu" Header="About?"/>
+        </MenuItem>
+      </Menu>
+
+      <!-- Dynamic Content Workspace -->
+      <ContentControl x:Name="Workspace"
+                      Grid.Row="1"
+                      Margin="10"
+                      Background="#000000AA"/>
+    </Grid>
+  </Grid>
+</Window>

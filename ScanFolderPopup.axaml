@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VirusTrackerUI.ScanFolderPopup"
+        Width="700" Height="450"
+        Title="Scanning Folder"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#1E1E2F">
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="Blue"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="BorderBrush" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+
+        <Style Selector="Button:hover">
+            <Setter Property="Background" Value="Blue"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+
+        <Style Selector="ProgressBar">
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="Foreground" Value="#FF4CAF50"/>
+            <Setter Property="Background" Value="Gray"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <!-- Light Background Image -->
+        <Image Source="avares://VirusTrackerUI/Assets/alien.png"
+               Stretch="UniformToFill"
+               IsHitTestVisible="True"
+               ZIndex="0"
+               Opacity="0.2"/>
+
+        <!-- Choose Folder Button -->
+        <Button x:Name="ChooseFolderButton"
+                Content="Choose Folder"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="20,20,0,0"
+                Width="180" />
+
+        <!-- Scrollable file list display area -->
+        <ScrollViewer Margin="20,70,20,130" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="FileListPanel" />
+        </ScrollViewer>
+
+        <!-- Progress Bar + Percentage -->
+        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Margin="20,0,20,70">
+            <ProgressBar x:Name="ScanProgressBar"
+                         Minimum="0"
+                         Maximum="100"
+                         Value="0"/>
+            <TextBlock x:Name="ScanPercentText"
+                       Text="0%"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Top"
+                       Margin="5,0"/>
+        </Grid>
+
+        <!-- Scan Button -->
+        <Button x:Name="ScanButton"
+                Content="Scan"
+                Width="100"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Margin="20,0,0,20"/>
+
+        <!-- Exit Button -->
+        <Button x:Name="ExitButton"
+                Content="Exit"
+                Width="100"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="0,0,20,20"/>
+    </Grid>
+</Window>

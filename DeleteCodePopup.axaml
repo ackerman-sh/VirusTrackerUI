@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VirusTrackerUI.DeleteCodePopup"
+        Width="700" Height="450"
+        Title="Delete KeyCode"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#1E1E2F">
+
+    <Grid Margin="20">
+        <!-- Background image -->
+        <Image Source="avares://VirusTrackerUI/Assets/alien.png"
+               Stretch="UniformToFill"
+               IsHitTestVisible="False"
+               ZIndex="0"
+               Opacity="0.2"/>
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="20">
+            <TextBlock Text="Input the code:"
+                       FontWeight="Bold"
+                       FontSize="18"
+                       Foreground="White"
+                       HorizontalAlignment="Center"/>
+
+            <TextBox x:Name="CodeInput"
+                     Width="300"
+                     Background="#818181"
+                     Foreground="Black"
+                     Watermark="---code---"
+                     FontSize="16"/>
+
+            <Button Content="Delete"
+                    Width="100"
+                    Click="OnDeleteClicked"
+                    Background="Blue"
+                    Foreground="White"
+                    HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>
